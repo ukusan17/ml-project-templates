@@ -1,10 +1,13 @@
 # ML Project Templates & Learning Resources
 
-A comprehensive collection of machine learning project templates, guides, and lessons learned from building production ML systems with Claude Code.
+A comprehensive collection of machine learning project templates, guides, **specialized AI agents**, and lessons learned from building production ML systems with Claude Code.
 
 ## What's Inside
 
-This repository contains battle-tested documentation from a real ML project (Instacart Market Basket Analysis) that went from **88.9% F1 (leaked)** to **39.6% F1 (legitimate, Kaggle benchmark)**.
+This repository contains:
+- **Battle-tested documentation** from a real ML project (88.9% F1 leaked → 39.6% F1 legitimate)
+- **15 specialized Claude Code agents** for ML pipelines, code review, and governance
+- **Reusable templates** for starting new ML projects
 
 ### Quick Navigation
 
@@ -15,6 +18,8 @@ This repository contains battle-tested documentation from a real ML project (Ins
 | Claude Code ML prompts | [`core-guides/CLAUDE_CODE_ML_TEMPLATES.md`](core-guides/CLAUDE_CODE_ML_TEMPLATES.md) |
 | Complete project blueprint | [`core-guides/ML_PROJECT_BLUEPRINT.md`](core-guides/ML_PROJECT_BLUEPRINT.md) |
 | Quick reference card | [`workflow-templates/QUICK_START_CARD.md`](workflow-templates/QUICK_START_CARD.md) |
+| **ML Agents** | [`agents/`](agents/) - 15 specialized agents |
+| **Agent Registry** | [`agent-registry.md`](agent-registry.md) - Quality scores |
 
 ---
 
@@ -22,6 +27,26 @@ This repository contains battle-tested documentation from a real ML project (Ins
 
 ```
 ml-project-templates/
+├── agents/                         # 15 Specialized Claude Code Agents
+│   ├── ml-pipeline-architect.md    # Orchestrates complete ML pipelines
+│   ├── ml-pipeline-validator.md    # Data leakage detection, quality gates
+│   ├── ml-data-engineer.md         # ETL, feature engineering
+│   ├── ml-experiment-tracker.md    # MLflow tracking, reproducibility
+│   ├── ml-algorithm-selector.md    # Algorithm selection & benchmarking
+│   ├── ml-hyperparameter-optimizer.md  # Bayesian tuning with Optuna
+│   ├── mlops-deployer.md           # CI/CD, containerization
+│   ├── ml-model-monitor.md         # Drift detection, alerting
+│   ├── ml-fairness-auditor.md      # Bias detection, SHAP, model cards
+│   ├── ml-security-auditor.md      # PII detection, compliance
+│   ├── senior-code-reviewer.md     # Production code review
+│   ├── agent-architect.md          # Improves other agents
+│   ├── agent-reviewer.md           # Quality scoring (50-point rubric)
+│   ├── blueprint-ui-designer.md    # Blueprint.js UI design
+│   └── ui-ux-design-reviewer.md    # Accessibility, responsive design
+│
+├── commands/                       # Slash commands for Claude Code
+│   └── improve-agent.md            # Auto-improve agents to 90% quality
+│
 ├── core-guides/                    # Essential ML learning resources
 │   ├── LESSONS_LEARNED.md          # Data leakage journey & mistakes
 │   ├── ML_PROJECT_BLUEPRINT.md     # Complete project template
@@ -35,28 +60,9 @@ ml-project-templates/
 │   └── QUICK_START_CARD.md         # One-page reference
 │
 ├── notion-ready/                   # Concise reference cards
-│   ├── 00-INDEX.md
-│   ├── 01-KICKOFF-PROMPT.md
-│   ├── 02-LEAKAGE-CHECKLIST.md
-│   ├── 03-SUBAGENT-REFERENCE.md
-│   ├── 04-M3-OPTIMIZATION.md
-│   └── 05-SUBAGENT-CONFIGS.md
-│
 ├── notion-templates/               # Detailed workflow templates
-│   ├── 1-setup-script.md
-│   ├── 2-personal-agents.md
-│   ├── 3-production-agents-core.md
-│   ├── 4-production-agents-advanced.md
-│   ├── 5-commands-and-claude-md.md
-│   ├── 6-quick-reference.md
-│   ├── 7-learning-reporter-templates.md
-│   ├── ml-best-practices-guide.md
-│   └── ml-development-journey.md
-│
-└── claude-md-context/              # CLAUDE.md context files
-    ├── data-processing-CLAUDE.md
-    ├── feature-engineering-CLAUDE.md
-    └── modeling-CLAUDE.md
+├── claude-md-context/              # CLAUDE.md context files
+└── agent-registry.md               # Agent quality scores & tracking
 ```
 
 ---
@@ -91,6 +97,55 @@ F1 Score Progression:
 | > 45% | CHECK FOR LEAKAGE |
 | > 60% | ALMOST CERTAINLY LEAKED |
 | > 85% | DIRECT TARGET ENCODING |
+
+---
+
+## Using the Agents
+
+### Quick Install
+
+Copy agents to your Claude Code config:
+
+```bash
+# Copy agents to Claude Code
+cp -r agents/ ~/.claude/agents/
+cp -r commands/ ~/.claude/commands/
+
+# Restart Claude Code - agents are now available
+```
+
+### Agent Catalog
+
+| Category | Agent | Purpose | Score |
+|----------|-------|---------|-------|
+| **ML Pipeline** | ml-pipeline-architect | Orchestrates complete ML pipelines | 8.7 |
+| | ml-pipeline-validator | Data leakage detection, quality gates | 8.7 |
+| | ml-data-engineer | ETL, feature engineering, profiling | 8.5 |
+| | ml-experiment-tracker | MLflow tracking, reproducibility | 8.0 |
+| | ml-algorithm-selector | Algorithm selection & benchmarking | - |
+| | ml-hyperparameter-optimizer | Bayesian tuning with Optuna | - |
+| **MLOps** | mlops-deployer | CI/CD, containerization, deployment | 8.5 |
+| | ml-model-monitor | Drift detection, alerting, retraining | 8.5 |
+| **Governance** | ml-fairness-auditor | Bias detection, SHAP, model cards | 8.3 |
+| | ml-security-auditor | PII detection, compliance | 8.7 |
+| **Code Quality** | senior-code-reviewer | Production code review & fixes | 8.8 |
+| **Meta** | agent-architect | Critiques & improves other agents | 8.3 |
+| | agent-reviewer | Quality scoring (50-point rubric) | - |
+| **UI/UX** | blueprint-ui-designer | Blueprint.js interface design | 7.8 |
+| | ui-ux-design-reviewer | Accessibility, responsive design | 8.0 |
+
+### Usage Examples
+
+```
+User: "Build a model to predict customer churn"
+→ Claude uses ml-pipeline-architect to design the pipeline
+
+User: "Check this code for production readiness"
+→ Claude uses senior-code-reviewer to analyze and fix
+
+User: "Create features for user purchase behavior"
+→ Claude uses ml-data-engineer with validation
+```
 
 ---
 
